@@ -4241,9 +4241,12 @@
           const built = buildSubmissionPayload(submissionRecord);
           let deliveredViaEndpoint = false;
 
-          if (state.endpointUrl) {
-            try {
-              const resp = await fetch(state.endpointUrl, {
+          const targetEmail = submissionRecord.recipientEmail || 'bounpones@remitly.com';
+const endpoint = state.endpointUrl || `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`;
+if (endpoint) {
+try {
+            const resp = await fetch(endpoint, {
+
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(built.jsonPayload),
