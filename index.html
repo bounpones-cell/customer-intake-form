@@ -3854,7 +3854,13 @@
         }
       }
 
-      function buildSubmissionPayload(formValues) {
+      function buildSimpleSentence(formValues, langCode) {
+  const loc = getLocale(langCode);
+  const employerPart = formValues.employerName
+    ? `Employer is ${formValues.employerName}${formValues.employerPhone ? ` (phone: ${formValues.employerPhone})` : ''}.`
+    : 'No employer details provided.';
+  return `New customer submission (${loc.nativeName}): ${formValues.firstName} ${formValues.surname}, passport ${formValues.passportNumber}, phone ${formValues.phoneNumber}. ${employerPart}`;
+}
         const loc = getLocale(state.activeLang);
         const recipientEmail = getEffectiveRecipient(state.activeLang);
         const submittedAtIso = new Date().toISOString();
