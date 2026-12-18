@@ -4309,7 +4309,15 @@
                 ? built.jsonPayload
                 : {
                     _subject: `New Customer Intake: ${submissionRecord.firstName} ${submissionRecord.surname} (${loc.code.toUpperCase()})`,
-                    _template: 'table',
+                    const payloadBody = isCustomWebhook
+  ? built.jsonPayload
+  : {
+      _subject: `Customer Intake: ${submissionRecord.firstName} ${submissionRecord.surname}`,
+      _template: 'box',
+      _captcha: 'false',
+      _honey: '',
+      message: built.humanReadableText,
+    };,
                     _captcha: 'false',
                     Language: loc.nativeName,
                     'First Name': submissionRecord.firstName,
