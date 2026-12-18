@@ -3956,7 +3956,34 @@
           els.submittedSummaryList.appendChild(row);
         }
 
-        const built = buildSubmissionPayload(submissionRecord);
+        function buildSubmissionPayload(formValues) {
+  const loc = getLocale(state.activeLang);
+  const recipientEmail = getEffectiveRecipient(state.activeLang);
+  const submittedAtIso = new Date().toISOString();
+  const simpleSentence = buildSimpleSentence(formValues, state.activeLang);
+
+  const jsonPayload = {
+    language: loc.code,
+    languageName: loc.name,
+    managerEmail: MANAGER_EMAIL,
+    recipientEmail,
+    submittedAt: submittedAtIso,
+    summarySentence: simpleSentence,
+    customer: {
+      name: formValues.firstName,
+      surname: formValues.surname,
+      passportNumber: formValues.passportNumber,
+      phoneNumber: formValues.phoneNumber,
+      employerName: formValues.employerName || null,
+      employerPhoneNumber: formValues.employerPhone || null,
+    },
+  };
+
+  return {
+    jsonPayload,
+    humanReadableText: simpleSentence,
+  };
+};
         els.formattedPayloadBox.textContent = built.humanReadableText;
         els.copyPayloadFeedback.classList.add('hidden');
       }
