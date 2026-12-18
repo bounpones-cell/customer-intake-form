@@ -2521,6 +2521,18 @@
       };
 
       function createDefaultRecipients() {
+  return {
+    th: 'thai-rep@remitly.com',      // Thai
+    zh: 'chinese-rep@remitly.com',   // Chinese
+    ru: 'russian-rep@remitly.com',   // Russian
+    ro: MANAGER_EMAIL,               // Romanian -> defaults to bounpones@remitly.com
+    uz: MANAGER_EMAIL,               // Uzbek
+    hi: MANAGER_EMAIL,               // Hindi
+    si: MANAGER_EMAIL,               // Sinhala
+    he: MANAGER_EMAIL,               // Hebrew
+    en: MANAGER_EMAIL,               // English
+  };
+}
         const map = {};
         for (const code of LANGUAGE_ORDER) {
           map[code] = MANAGER_EMAIL;
